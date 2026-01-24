@@ -1,0 +1,19 @@
+.foundations-shell {
+  flex: 1;           /* IMPORTANT: allow it to fill remaining height */
+  min-height: 0;     /* IMPORTANT: enables children to scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+.foundations-header {
+  flex: 0 0 auto;
+  padding-bottom: 10px;
+}
+
+/* ✅ This becomes the ONLY scroll container for Foundations */
+.foundations-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 8px;
+}
