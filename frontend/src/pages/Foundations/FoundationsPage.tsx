@@ -4,7 +4,9 @@ export default function FoundationsPage() {
   return (
     <div className="container stack">
       <h2 style={{ margin: 0 }}>Foundations</h2>
-      <p className="small">Learn how convolution, pooling, activation, stride and padding work step by step.</p>
+      <p className="small">
+        Learn how convolution, pooling, activation, stride and padding work step by step.
+      </p>
 
       <div className="nav-tabs" style={{ alignSelf: "flex-start" }}>
         <NavLink
@@ -34,6 +36,13 @@ export default function FoundationsPage() {
           className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
         >
           Stride &amp; Padding
+        </NavLink>
+
+        <NavLink
+          to="/foundations/pattern-match"
+          className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
+        >
+          Pattern Match
         </NavLink>
       </div>
 
