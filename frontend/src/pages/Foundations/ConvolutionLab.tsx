@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import MatrixGrid from "./MatrixGrid";
+import MatrixGrid from "../../components/foundations/MatrixGrid";
 
 type Cell = number | "";
 
