@@ -1,4 +1,4 @@
-import { NavLink, Routes, Route } from "react-router-dom";
+import { NavLink, Routes, Route, Navigate } from "react-router-dom";
 
 import HomePage from "./pages/Home/HomePage";
 import FoundationsPage from "./pages/Foundations/FoundationsPage";
@@ -16,17 +16,11 @@ export default function App() {
               Home
             </NavLink>
 
-            <NavLink
-              to="/foundations"
-              className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
-            >
+            <NavLink to="/foundations" className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}>
               Foundations
             </NavLink>
 
-            <NavLink
-              to="/xray"
-              className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
-            >
+            <NavLink to="/xray" className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}>
               X-Ray
             </NavLink>
           </div>
@@ -36,8 +30,10 @@ export default function App() {
 
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/foundations" element={<FoundationsPage />} />
+          <Route path="/foundations/*" element={<FoundationsPage />} />
           <Route path="/xray" element={<XRayPage />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </div>
