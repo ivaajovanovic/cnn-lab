@@ -5,7 +5,7 @@ export default function FoundationsPage() {
     <div className="container stack">
       <h2 style={{ margin: 0 }}>Foundations</h2>
       <p className="small">
-        Learn how convolution, pooling, activation, stride and padding work step by step.
+        Learn how convolution, pooling, activation, stride/padding work step by step — then connect it to CNN intuition.
       </p>
 
       <div className="nav-tabs" style={{ alignSelf: "flex-start" }}>
@@ -43,6 +43,13 @@ export default function FoundationsPage() {
           className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
         >
           Pattern Match
+        </NavLink>
+
+        <NavLink
+          to="/foundations/receptive-fields"
+          className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
+        >
+          Receptive Fields
         </NavLink>
       </div>
 
