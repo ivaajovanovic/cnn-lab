@@ -13,15 +13,12 @@
   --muted: rgba(255, 255, 255, 0.65);
 
   --accent: #7cc8ff;
-  --accent-soft: rgba(124, 200, 255, 0.25);
-
   --border: rgba(255, 255, 255, 0.14);
 
   --radius: 14px;
   --radius-sm: 10px;
 
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-
   --maxw: 1200px;
 }
 
@@ -34,8 +31,11 @@ body {
   height: 100%;
 }
 
+/* ✅ BACK TO NORMAL PAGE SCROLL */
 body {
   margin: 0;
+  overflow: auto;
+
   color: var(--text);
   background: radial-gradient(
         1200px 600px at 20% 0%,
@@ -49,20 +49,15 @@ body {
       ),
     var(--bg);
 
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
-    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
   line-height: 1.55;
 }
-
-/* ======================================================
-   LINKS / TEXT
-   ====================================================== */
 
 a {
   color: var(--accent);
   text-decoration: none;
 }
-
 a:hover {
   text-decoration: underline;
 }
@@ -75,39 +70,25 @@ h4 {
   font-weight: 600;
 }
 
-p {
-  margin: 0;
+.muted {
   color: var(--muted);
 }
 
-/* ======================================================
-   APP LAYOUT
-   ====================================================== */
-
+/* ✅ APP NO LONGER "OWNS" SCROLL */
 .app-shell {
   min-height: 100vh;
   width: 100%;
   padding: 28px 24px;
 }
 
+/* Container */
 .container {
   width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
 }
 
-/* ======================================================
-   NAV TABS
-   ====================================================== */
-
-.navbar {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-}
-
+/* Tabs */
 .nav-tabs {
   display: inline-flex;
   gap: 6px;
@@ -126,7 +107,6 @@ p {
   border-radius: 999px;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.78);
-  text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease;
   border: 1px solid transparent;
 }
@@ -137,10 +117,6 @@ p {
   text-decoration: none;
 }
 
-.nav-tab:active {
-  transform: translateY(1px);
-}
-
 .nav-tab.active {
   background: rgba(124, 200, 255, 0.16);
   border: 1px solid rgba(124, 200, 255, 0.35);
@@ -148,15 +124,7 @@ p {
   box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.08);
 }
 
-.nav-tab:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.18);
-}
-
-/* ======================================================
-   CARDS / PANELS
-   ====================================================== */
-
+/* Cards */
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -164,14 +132,6 @@ p {
   box-shadow: var(--shadow);
   padding: 16px;
 }
-
-.card-strong {
-  background: var(--panel-strong);
-}
-
-/* ======================================================
-   FLEX / GRID HELPERS
-   ====================================================== */
 
 .row {
   display: flex;
@@ -186,23 +146,6 @@ p {
   gap: 12px;
 }
 
-.grid-2 {
-  display: grid;
-  grid-template-columns: 2fr 1.2fr;
-  gap: 18px;
-  align-items: start;
-}
-
-@media (max-width: 980px) {
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ======================================================
-   BUTTONS + SELECT
-   ====================================================== */
-
 .btn {
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.08);
@@ -210,15 +153,6 @@ p {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.05s ease;
-}
-
-.btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.btn:active {
-  transform: translateY(1px);
 }
 
 .btn:disabled {
@@ -226,47 +160,30 @@ p {
   cursor: not-allowed;
 }
 
-/* Wrapper so we can draw a custom arrow */
 .select-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-/* Dark themed select (closed state) */
 .select {
   -webkit-appearance: none;
   appearance: none;
-
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.08);
   color: var(--text);
-
-  padding: 8px 40px 8px 12px; /* space for arrow */
+  padding: 8px 40px 8px 12px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-
-  transition: background 0.15s ease, box-shadow 0.15s ease;
   font: inherit;
   line-height: 1;
 }
 
-.select:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.select:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.18);
-}
-
-/* Try to darken the dropdown list where supported */
 .select option {
   background: #0f1422;
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* Custom arrow */
 .select-wrap::after {
   content: "";
   position: absolute;
@@ -274,32 +191,10 @@ p {
   width: 0;
   height: 0;
   pointer-events: none;
-
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
   border-top: 6px solid rgba(255, 255, 255, 0.7);
   transform: translateY(1px);
-}
-
-.select:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* ======================================================
-   STICKY / SMALL TEXT
-   ====================================================== */
-
-.sticky {
-  position: sticky;
-  top: 16px;
-}
-
-.panel-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
 }
 
 .kpi {
@@ -312,18 +207,12 @@ p {
   color: var(--muted);
 }
 
-/* ======================================================
-   VISUAL EFFECTS
-   ====================================================== */
-
-.glow {
-  box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.22),
-    0 0 22px rgba(120, 200, 255, 0.12);
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-
-/* ======================================================
-   CODE / MATH BLOCKS
-   ====================================================== */
 
 .code {
   background: rgba(0, 0, 0, 0.35);
@@ -333,4 +222,42 @@ p {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
   white-space: pre-wrap;
+}
+/* ======================================================
+   TOGGLE GROUP (for Max / Average)
+   ====================================================== */
+
+.toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toggle-btn {
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 8px 12px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.toggle-btn:last-child {
+  border-right: 0;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.toggle-btn.active {
+  background: rgba(124, 200, 255, 0.16);
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(124, 200, 255, 0.35);
 }

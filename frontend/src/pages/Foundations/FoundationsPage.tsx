@@ -1,21 +1,15 @@
-import { NavLink, Routes, Route, Navigate } from "react-router-dom";
-
-import ConvolutionLab from "./ConvolutionLab";
-import PoolingLab from "./PoolingLab";
-import ActivationLab from "./ActivationLab";
+import { NavLink, Outlet } from "react-router-dom";
 
 export default function FoundationsPage() {
   return (
-    <div className="stack" style={{ gap: 14 }}>
-      <div className="stack" style={{ gap: 8 }}>
-        <h2 style={{ margin: 0 }}>Foundations</h2>
-        <p>Learn how convolution and pooling work step by step.</p>
-      </div>
+    <div className="container stack">
+      <h2 style={{ margin: 0 }}>Foundations</h2>
+      <p className="small">Learn how convolution, pooling, activation, stride and padding work step by step.</p>
 
-      {/* Sub-tabs (ABSOLUTE PATHS to avoid URL appending) */}
-      <div className="nav-tabs" style={{ width: "fit-content" }}>
+      <div className="nav-tabs" style={{ alignSelf: "flex-start" }}>
         <NavLink
-          to="/foundations/convolution"
+          to="/foundations"
+          end
           className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
         >
           Convolution
@@ -34,19 +28,16 @@ export default function FoundationsPage() {
         >
           Activation
         </NavLink>
+
+        <NavLink
+          to="/foundations/stride-padding"
+          className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
+        >
+          Stride &amp; Padding
+        </NavLink>
       </div>
 
-      <Routes>
-        {/* /foundations -> /foundations/convolution */}
-        <Route path="/" element={<Navigate to="/foundations/convolution" replace />} />
-
-        <Route path="convolution" element={<ConvolutionLab />} />
-        <Route path="pooling" element={<PoolingLab />} />
-        <Route path="activation" element={<ActivationLab />} />
-
-        {/* Any weird nested path -> go back to convolution */}
-        <Route path="*" element={<Navigate to="/foundations/convolution" replace />} />
-      </Routes>
+      <Outlet />
     </div>
   );
 }

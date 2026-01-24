@@ -1,0 +1,161 @@
+/* Make the whole lab "one screen" inside the app */
+.sp-lab {
+  /* 100vh minus your app padding/nav area; tweak if needed */
+  height: calc(100vh - 260px);
+  min-height: 520px;
+  display: flex;
+}
+
+.sp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sp-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* BODY = no page scroll; everything should be visible */
+.sp-body {
+  margin-top: 12px;
+  flex: 1;
+  min-height: 0; /* important: allows inner flex children to size correctly */
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1050px) {
+  .sp-lab {
+    height: auto;
+  }
+  .sp-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* LEFT column layout */
+.sp-left {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-row2 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .sp-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.sp-panel--grow {
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-panel__title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Only this area can scroll if needed (usually not) */
+.sp-gridbox {
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 2px;
+  border-radius: 12px;
+}
+
+/* Inspector: sticky within the lab view */
+.sp-inspector {
+  position: sticky;
+  top: 16px;
+}
+
+/* Legend */
+.sp-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.sp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sp-dot--hi {
+  background: rgba(124, 200, 255, 0.35);
+  border-color: rgba(124, 200, 255, 0.55);
+}
+
+.sp-dot--pad {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Grid + cells */
+.sp-grid {
+  display: grid;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.18);
+  width: fit-content;
+}
+
+.sp-cell {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.sp-cell--hi {
+  border-color: rgba(124, 200, 255, 0.7);
+  background: rgba(124, 200, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.1);
+}
+
+.sp-cell--pad {
+  color: rgba(255, 255, 255, 0.35);
+  opacity: 0.75;
+}
