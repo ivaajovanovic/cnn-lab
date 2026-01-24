@@ -1,25 +1,42 @@
+import { useState } from "react";
 import ConvolutionLab from "../../components/foundations/ConvolutionLab";
+import PoolingLab from "./PoolingLab";
+
+type Tab = "convolution" | "pooling";
 
 export default function FoundationsPage() {
+  const [tab, setTab] = useState<Tab>("convolution");
+
   return (
-    <div className="stack" style={{ gap: 10 }}>
+    <div className="stack" style={{ gap: 14 }}>
       <div className="stack" style={{ gap: 6 }}>
-        <h2 style={{ margin: 0 }}>Foundations</h2>
-        <p className="small" style={{ margin: 0 }}>
-          Learn how convolution and pooling work step by step.
-        </p>
+        <h2>Foundations</h2>
+        <p>Learn how convolution and pooling work step by step.</p>
       </div>
 
-      <hr
-        style={{
-          width: "100%",
-          border: "none",
-          borderTop: "1px solid rgba(255,255,255,0.14)",
-          margin: "8px 0 0 0",
-        }}
-      />
+      <div className="segmented" role="tablist" aria-label="Foundations tabs">
+        <button
+          type="button"
+          className={`seg-btn ${tab === "convolution" ? "active" : ""}`}
+          onClick={() => setTab("convolution")}
+          role="tab"
+          aria-selected={tab === "convolution"}
+        >
+          Convolution
+        </button>
 
-      <ConvolutionLab />
+        <button
+          type="button"
+          className={`seg-btn ${tab === "pooling" ? "active" : ""}`}
+          onClick={() => setTab("pooling")}
+          role="tab"
+          aria-selected={tab === "pooling"}
+        >
+          Pooling
+        </button>
+      </div>
+
+      {tab === "convolution" ? <ConvolutionLab /> : <PoolingLab />}
     </div>
   );
 }

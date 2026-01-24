@@ -6,8 +6,8 @@
   --bg: #0b0f17;
   --bg-soft: #0f1422;
 
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-strong: rgba(255, 255, 255, 0.09);
+  --panel: rgba(15, 20, 34, 0.82);       /* more opaque */
+  --panel-strong: rgba(15, 20, 34, 0.9); /* more opaque */
 
   --text: rgba(255, 255, 255, 0.92);
   --muted: rgba(255, 255, 255, 0.65);
@@ -15,12 +15,12 @@
   --accent: #7cc8ff;
   --accent-soft: rgba(124, 200, 255, 0.25);
 
-  --border: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.10);
 
   --radius: 14px;
   --radius-sm: 10px;
 
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 
   --maxw: 1200px;
 }
@@ -97,7 +97,7 @@ p {
 }
 
 /* ======================================================
-   NAV TABS
+   NAV TABS (TOP NAV)
    ====================================================== */
 
 .navbar {
@@ -114,7 +114,7 @@ p {
   padding: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
 }
 
@@ -154,19 +154,75 @@ p {
 }
 
 /* ======================================================
+   SEGMENTED CONTROLS (LAB TABS + MODE TOGGLES)
+   ====================================================== */
+
+.segmented {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease,
+    border 0.15s ease, box-shadow 0.15s ease;
+}
+
+.seg-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.seg-btn:active {
+  transform: translateY(1px);
+}
+
+.seg-btn.active {
+  background: rgba(124, 200, 255, 0.16);
+  border: 1px solid rgba(124, 200, 255, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.08);
+}
+
+.seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ======================================================
    CARDS / PANELS
    ====================================================== */
 
 .card {
-  background: var(--panel);
+  position: relative;
+  overflow: hidden; /* prevents “bottom strip” look */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.035)
+  );
+  background-color: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 16px;
+  backdrop-filter: blur(10px);
 }
 
 .card-strong {
-  background: var(--panel-strong);
+  background-color: var(--panel-strong);
 }
 
 /* ======================================================
@@ -262,50 +318,15 @@ p {
 }
 
 /* ======================================================
-   INSPECTOR (compact, no scrolling)
+   CODE / MATH BLOCKS
    ====================================================== */
 
-.inspector-math {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.inspector-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 38px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.op {
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 600;
-}
-
-.inspector-result {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 2px;
-}
-
-.result {
-  font-size: 22px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 0 18px rgba(124, 200, 255, 0.18);
+.code {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
 }
