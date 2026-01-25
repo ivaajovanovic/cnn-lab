@@ -60,3 +60,18 @@ exports/
 # =========================
 tmp/
 temp/
+
+# =========================
+# Documentation / summaries
+# =========================
+*SUMMARY*.md
+*GUIDE*.md
+*SETUP*.md
+*IMPLEMENTATION*.md
+
+# =========================
+# Scripts / Config (unused)
+# =========================
+start.ps1
+tailwind.config.js
+postcss.config.js
