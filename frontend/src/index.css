@@ -103,8 +103,12 @@ h4 {
   border-radius: 999px;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.78);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease;
+  background: transparent;
   border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease;
+  font-family: inherit;
+  font-weight: 400;
 }
 
 .nav-tab:hover {

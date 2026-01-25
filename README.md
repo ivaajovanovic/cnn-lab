@@ -1,52 +1,241 @@
-# CNN Lab — From Convolution Basics to CNN X-Ray (Hybrid Web App)
+# CNN Lab — From Convolution Basics to CNN X-Ray
 
-An educational web application that connects **CNN fundamentals** (convolution/pooling step-by-step, tensor cubes, export) with **real model interpretability** (feature maps, saliency, Grad-CAM, confidence traces, two-image comparison).
+An educational web application that connects **CNN fundamentals** (convolution/pooling step-by-step) with **real model interpretability** (feature maps, Grad-CAM, saliency, activation traces).
 
-This repo is **hybrid**:
-- **Frontend (React + Vite)**: interactive visuals, labs, and exports.
-- **Backend (FastAPI)**: model inference + explainability endpoints.
+**🎓 Perfect for:** Students learning CNNs, educators teaching deep learning, anyone curious about how CNNs "see"
 
 ---
 
 ## ✨ Features
 
-### Foundations Mode (runs fully in the browser)
-- **Convolution Lab**: step-by-step convolution with stride/padding/bias; integer tensor values; highlighted receptive field.
-- **Pooling Lab**: max/avg/L2/weighted pooling step-by-step.
-- **Pattern Match Challenge**: shows maximum responses when input patches match filters (and negative matches).
+### 🔧 Foundations Mode (Interactive CNN Operations)
+- **Convolution Lab**: Step-by-step 3D convolution with stride/padding/bias
+- **Pooling Lab**: Max/avg/L2 pooling visualization
+- **Pattern Match Challenge**: See where filters respond most strongly
+- **Stride & Padding Lab**: Understand output dimensions
+- **Receptive Fields**: Visualize what each neuron "sees"
 
-### Model X-Ray Mode (hybrid: UI + backend)
-- Upload image or use webcam capture (frontend).
-- Backend returns:
-  - **Top-k predictions**
-  - **Intermediate feature maps**
-  - **Saliency map**
-  - **Grad-CAM heatmap**
-  - **Layer-by-layer confidence trace** (probe-based)
-- **Two-image compare**: side-by-side internal representation and explanations.
+### 🔬 X-Ray Mode (Real CNN Interpretation) ⭐ NEW
+- **Predictions**: Top-5 class predictions with confidence
+- **Feature Maps**: See what each CNN layer detects
+- **Grad-CAM**: Visualize which regions influenced the prediction
+- **Saliency Maps**: Pixel-level importance visualization
+- **Activation Trace**: Layer-by-layer activation strength progression
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Automated Startup (Easiest)
+```powershell
+.\start.ps1
+```
+This will start both servers and open your browser!
+
+### Option 2: Manual Startup
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+pip install -r requirements.txt
+cd ..
+$env:PYTHONPATH="backend"
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then open: **http://localhost:5174**
+
+---
+
+## 📚 Project Structure
+
+```
+cnn-lab/
+├── backend/              # FastAPI + PyTorch backend
+│   ├── app/
+│   │   ├── main.py      # FastAPI app entry point
+│   │   ├── api/
+│   │   │   └── xray.py  # X-Ray endpoints
+│   │   ├── services/
+│   │   │   └── model_service.py  # CNN model + explainability
+│   │   └── core/
+│   └── requirements.txt
+│
+├── frontend/            # React + TypeScript frontend
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── Foundations/  # Convolution/Pooling labs
+│   │   │   └── XRay/         # Model interpretation
+│   │   ├── components/
+│   │   │   └── xray/         # Visualization components
+│   │   └── lib/
+│   │       └── api.ts        # API client
+│   └── package.json
+│
+├── XRAY_SETUP.md        # Detailed setup guide
+├── XRAY_IMPLEMENTATION.md  # Technical details
+└── start.ps1            # Automated startup script
+```
+
+---
+
+## 🎯 Usage Guide
+
+### Foundations Mode
+1. Navigate to "Foundations" in the menu
+2. Choose a lab (Convolution, Pooling, etc.)
+3. Adjust parameters (kernel size, stride, padding)
+4. Step through the operation or auto-play
+5. Export frames or video for presentations
+
+### X-Ray Mode (New!)
+1. Navigate to "X-Ray" in the menu
+2. Upload an image (or use webcam - coming soon)
+3. Click "Analyze with CNN"
+4. Explore tabs:
+   - **Predictions**: See what the model thinks
+   - **Feature Maps**: See intermediate activations
+   - **Grad-CAM**: See important regions (heatmap)
+   - **Saliency**: See sensitive pixels
+   - **Activation Trace**: See layer-wise activation strength
 
 ---
 
 ## 🧱 Tech Stack
 
 ### Frontend
-- React + TypeScript + Vite
-- Tailwind CSS
-- Three.js (3D tensor cubes)
-- Recharts (confidence/activation plots)
+- React 19 + TypeScript
+- Vite (build tool)
+- React Router (navigation)
+- Recharts (charts/graphs)
 
 ### Backend
-- FastAPI (Python)
-- PyTorch (recommended for hooks + Grad-CAM)
-- Uvicorn server
+- FastAPI (Python web framework)
+- PyTorch 2.0+ (deep learning)
+- TorchVision (pre-trained models)
+- Uvicorn (ASGI server)
 
 ---
 
-## ✅ Requirements
+## 📖 Documentation
 
-- Node.js 18+ (recommended)
-- Python 3.10+ (3.11 also OK)
-- (Optional) GPU for faster inference (not required)
+- [XRAY_SETUP.md](XRAY_SETUP.md) - Complete setup instructions
+- [XRAY_IMPLEMENTATION.md](XRAY_IMPLEMENTATION.md) - Technical implementation details
+
+---
+
+## 🎓 Educational Value
+
+This project bridges the gap between theory and practice:
+
+1. **Foundations Mode**: Learn convolution manually with small tensors
+2. **X-Ray Mode**: See those same operations happening in a real CNN
+
+**Learning Path:**
+```
+Manual Convolution → Feature Maps in ResNet
+Manual Pooling → Dimension shrinking in layers
+Pattern Matching → Grad-CAM activation regions
+Step-by-step → Activation trace progression
+```
+
+---
+
+## 🔧 Requirements
+
+- **Node.js** 18+ 
+- **Python** 3.8+ (3.11 recommended)
+- **RAM**: 4GB+ (model loading)
+- **GPU**: Optional (CPU works fine for demos)
+
+---
+
+## 🌟 Key Features in Detail
+
+### ✅ Implemented
+- ✅ Pre-trained ResNet-18 model
+- ✅ Feature map extraction (layer1-4)
+- ✅ Grad-CAM visualization
+- ✅ Saliency map generation
+- ✅ Activation trace (layer-wise activation strength)
+- ✅ Top-5 predictions
+- ✅ Image upload interface
+- ✅ Heatmap overlays
+- ✅ Interactive charts
+
+### 🚧 Coming Soon
+- Webcam capture
+- Two-image comparison UI
+- More models (VGG, MobileNet)
+- Custom model upload
+- Export visualizations
+- Guided lesson mode
+
+---
+
+## 🐛 Troubleshooting
+
+**Backend won't start:**
+```bash
+pip install "numpy<2"  # PyTorch needs numpy 1.x
+```
+
+**CORS errors:**
+- Check `backend/app/main.py` includes your frontend port
+- Default ports: Frontend=5173/5174, Backend=8000
+
+**Model download slow:**
+- First run downloads ResNet-18 (~44MB)
+- Cached for subsequent runs
+
+**Out of memory:**
+- ResNet-18 is lightweight (~44MB)
+- Close other applications
+- Use smaller images
+
+---
+
+## 📝 License
+
+Educational project - MIT License
+
+---
+
+## 🤝 Contributing
+
+This is an educational project. Feel free to:
+- Fork and experiment
+- Add more models
+- Improve visualizations
+- Create better educational content
+
+---
+
+## 📧 Support
+
+For questions or issues:
+1. Check [XRAY_SETUP.md](XRAY_SETUP.md) for setup help
+2. Check [XRAY_IMPLEMENTATION.md](XRAY_IMPLEMENTATION.md) for technical details
+
+---
+
+## 🎉 Acknowledgments
+
+- PyTorch team for excellent pre-trained models
+- FastAPI for the clean Python API framework
+- React + Vite for smooth frontend development
+- The explainable AI research community
+
+---
+
+**Made with ❤️ for CNN education**
 
 ---
 
