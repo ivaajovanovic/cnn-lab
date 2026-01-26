@@ -72,6 +72,5 @@ temp/
 # =========================
 # Scripts / Config (unused)
 # =========================
-start.ps1
 tailwind.config.js
 postcss.config.js

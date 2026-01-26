@@ -11,26 +11,34 @@ An educational web application that connects **CNN fundamentals** (convolution/p
 ### 🔧 Foundations Mode (Interactive CNN Operations)
 - **Convolution Lab**: Step-by-step 3D convolution with stride/padding/bias
 - **Pooling Lab**: Max/avg/L2 pooling visualization
-- **Pattern Match Challenge**: See where filters respond most strongly
+- **Activation Lab**: Interactive ReLU, Sigmoid, Tanh visualization
 - **Stride & Padding Lab**: Understand output dimensions
+- **Pattern Match Challenge**: See where filters respond most strongly
 - **Receptive Fields**: Visualize what each neuron "sees"
 
 ### 🔬 X-Ray Mode (Real CNN Interpretation) ⭐ NEW
-- **Predictions**: Top-5 class predictions with confidence
-- **Feature Maps**: See what each CNN layer detects
-- **Grad-CAM**: Visualize which regions influenced the prediction
-- **Saliency Maps**: Pixel-level importance visualization
-- **Activation Trace**: Layer-by-layer activation strength progression
+- **Predictions**: Top-5 class predictions with confidence scores
+- **Feature Maps**: See what each CNN layer detects (layer1-4)
+- **Grad-CAM**: Heatmap visualization of regions influencing the prediction
+- **Saliency Maps**: Pixel-level importance and sensitivity visualization
+- **Activation Trace**: Layer-by-layer activation strength progression (with charts)
+
+### 🏠 Enhanced Home Page
+- **CNN Theory**: Comprehensive introduction to CNNs and how they work
+- **Architecture Visualization**: Visual flow diagram of CNN operations
+- **Key Components**: Detailed explanations of convolution, pooling, activation, and dense layers
+- **Real-World Applications**: Examples from medical imaging to autonomous vehicles
+- **Guided Learning Path**: Step-by-step progression from basics to advanced topics
 
 ---
 
 ## 🚀 Quick Start
 
-### Option 1: Automated Startup (Easiest)
+### Option 1: Automated Startup (Windows)
 ```powershell
 .\start.ps1
 ```
-This will start both servers and open your browser!
+This script will start both backend and frontend servers automatically!
 
 ### Option 2: Manual Startup
 
@@ -50,7 +58,7 @@ npm install
 npm run dev
 ```
 
-Then open: **http://localhost:5174**
+Then open: **http://localhost:5173** (Vite will show the exact port in the terminal)
 
 ---
 
@@ -79,9 +87,9 @@ cnn-lab/
 │   │       └── api.ts        # API client
 │   └── package.json
 │
-├── XRAY_SETUP.md        # Detailed setup guide
-├── XRAY_IMPLEMENTATION.md  # Technical details
-└── start.ps1            # Automated startup script
+├── start.ps1            # Automated startup script (Windows)
+├── XRAY_SETUP.md        # Detailed setup guide (gitignored)
+└── XRAY_IMPLEMENTATION.md  # Technical details (gitignored)
 ```
 
 ---
@@ -90,10 +98,9 @@ cnn-lab/
 
 ### Foundations Mode
 1. Navigate to "Foundations" in the menu
-2. Choose a lab (Convolution, Pooling, etc.)
+2. Choose a lab (Convolution, Pooling, Activation, etc.)
 3. Adjust parameters (kernel size, stride, padding)
-4. Step through the operation or auto-play
-5. Export frames or video for presentations
+4. Interact with visualizations to understand operations
 
 ### X-Ray Mode (New!)
 1. Navigate to "X-Ray" in the menu
@@ -126,8 +133,12 @@ cnn-lab/
 
 ## 📖 Documentation
 
-- [XRAY_SETUP.md](XRAY_SETUP.md) - Complete setup instructions
-- [XRAY_IMPLEMENTATION.md](XRAY_IMPLEMENTATION.md) - Technical implementation details
+**Note:** Documentation files are excluded from git (see .gitignore) for development use only.
+
+- XRAY_SETUP.md - Complete setup instructions (if available locally)
+- XRAY_IMPLEMENTATION.md - Technical implementation details (if available locally)
+- TESTING_GUIDE.md - Testing procedures and expected behavior
+- REFACTORING_SUMMARY.md - Recent refactoring changelog
 
 ---
 
@@ -171,12 +182,13 @@ Step-by-step → Activation trace progression
 - ✅ Interactive charts
 
 ### 🚧 Coming Soon
-- Webcam capture
-- Two-image comparison UI
-- More models (VGG, MobileNet)
-- Custom model upload
-- Export visualizations
-- Guided lesson mode
+- 📸 Webcam capture (live image analysis)
+- 🔄 Two-image comparison UI (backend ready, needs frontend)
+- 🧠 More models: VGG, MobileNet, EfficientNet (backend supports switching)
+- 📤 Custom model upload
+- 💾 Export visualizations (download heatmaps/charts)
+- 🎓 Guided lesson mode with step-by-step tutorials
+- 🎬 Animation export for Foundations labs
 
 ---
 
@@ -189,7 +201,7 @@ pip install "numpy<2"  # PyTorch needs numpy 1.x
 
 **CORS errors:**
 - Check `backend/app/main.py` includes your frontend port
-- Default ports: Frontend=5173/5174, Backend=8000
+- Default ports: Frontend=5173 (Vite default), Backend=8000
 
 **Model download slow:**
 - First run downloads ResNet-18 (~44MB)
