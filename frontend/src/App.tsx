@@ -10,8 +10,7 @@ import PoolingLab from "./pages/Foundations/PoolingLab";
 import ActivationLab from "./pages/Foundations/ActivationLab";
 import StridePaddingLab from "./pages/Foundations/StridePaddingLab";
 import ConvolutionLab from "./pages/Foundations/ConvolutionLab";
-import PatternMatchLab from "./pages/Foundations/PatternMatchLab";
-import ReceptiveFieldsLab from "./pages/Foundations/ReceptiveFieldsLab";
+import BatchNormalizationLab from "./pages/Foundations/BatchNormalizationLab";
 
 export default function App() {
   return (
@@ -26,8 +25,7 @@ export default function App() {
           <Route path="pooling" element={<PoolingLab />} />
           <Route path="activation" element={<ActivationLab />} />
           <Route path="stride-padding" element={<StridePaddingLab />} />
-          <Route path="pattern-match" element={<PatternMatchLab />} />
-          <Route path="receptive-fields" element={<ReceptiveFieldsLab />} />
+          <Route path="batch-normalization" element={<BatchNormalizationLab />} />
         </Route>
       </Route>
     </Routes>

@@ -62,15 +62,7 @@ tmp/
 temp/
 
 # =========================
-# Documentation / summaries
+# Development notes (local only)
 # =========================
-*SUMMARY*.md
-*GUIDE*.md
-*SETUP*.md
-*IMPLEMENTATION*.md
-
-# =========================
-# Scripts / Config (unused)
-# =========================
-tailwind.config.js
-postcss.config.js
+*.md
+!README.md

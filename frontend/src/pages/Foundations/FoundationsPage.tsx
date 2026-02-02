@@ -39,17 +39,10 @@ export default function FoundationsPage() {
         </NavLink>
 
         <NavLink
-          to="/foundations/pattern-match"
+          to="/foundations/batch-normalization"
           className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
         >
-          Pattern Match
-        </NavLink>
-
-        <NavLink
-          to="/foundations/receptive-fields"
-          className={({ isActive }) => `nav-tab ${isActive ? "active" : ""}`}
-        >
-          Receptive Fields
+          Batch Normalization
         </NavLink>
       </div>
 

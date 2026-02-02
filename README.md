@@ -13,10 +13,9 @@ An educational web application that connects **CNN fundamentals** (convolution/p
 - **Pooling Lab**: Max/avg/L2 pooling visualization
 - **Activation Lab**: Interactive ReLU, Sigmoid, Tanh visualization
 - **Stride & Padding Lab**: Understand output dimensions
-- **Pattern Match Challenge**: See where filters respond most strongly
-- **Receptive Fields**: Visualize what each neuron "sees"
+- **Batch Normalization Lab**: See how normalization stabilizes training
 
-### 🔬 X-Ray Mode (Real CNN Interpretation) ⭐ NEW
+### 🔬 X-Ray Mode (Real CNN Interpretation)
 - **Predictions**: Top-5 class predictions with confidence scores
 - **Feature Maps**: See what each CNN layer detects (layer1-4)
 - **Grad-CAM**: Heatmap visualization of regions influencing the prediction
@@ -34,31 +33,67 @@ An educational web application that connects **CNN fundamentals** (convolution/p
 
 ## 🚀 Quick Start
 
-### Option 1: Automated Startup (Windows)
-```powershell
-.\start.ps1
+### Prerequisites
+
+- **Node.js** 18+ ([Download](https://nodejs.org/))
+- **Python** 3.8+ (3.11 recommended) ([Download](https://www.python.org/downloads/))
+- **pip** (comes with Python)
+- **npm** (comes with Node.js)
+
+### Installation
+
+1. **Clone the repository**
+```bash
+git clone <your-repo-url>
+cd cnn-lab
 ```
-This script will start both backend and frontend servers automatically!
 
-### Option 2: Manual Startup
-
-**Terminal 1 - Backend:**
+2. **Install Backend Dependencies**
 ```bash
 cd backend
 pip install -r requirements.txt
 cd ..
-$env:PYTHONPATH="backend"
-uvicorn backend.app.main:app --reload --port 8000
+```
+
+3. **Install Frontend Dependencies**
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### Running the Project
+
+#### Option 1: Automated Startup (Windows - Recommended)
+```powershell
+.\start.ps1
+```
+This script will:
+- Start the backend server on port 8000
+- Start the frontend server on port 5173
+- Automatically open your browser
+
+#### Option 2: Manual Startup (All Platforms)
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+# Set Python path (Windows PowerShell)
+$env:PYTHONPATH = "$(Get-Location)\..\..\backend"
+# Or for Linux/Mac
+export PYTHONPATH="$(pwd)/../backend"
+
+# Start server
+uvicorn app.main:app --reload --port 8000
 ```
 
 **Terminal 2 - Frontend:**
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
 
-Then open: **http://localhost:5173** (Vite will show the exact port in the terminal)
+Then open: **http://localhost:5173**
 
 ---
 
@@ -66,30 +101,49 @@ Then open: **http://localhost:5173** (Vite will show the exact port in the termi
 
 ```
 cnn-lab/
-├── backend/              # FastAPI + PyTorch backend
+├── backend/                      # FastAPI + PyTorch backend
 │   ├── app/
-│   │   ├── main.py      # FastAPI app entry point
+│   │   ├── main.py              # FastAPI app entry point
 │   │   ├── api/
-│   │   │   └── xray.py  # X-Ray endpoints
+│   │   │   └── xray.py          # X-Ray endpoints
 │   │   ├── services/
-│   │   │   └── model_service.py  # CNN model + explainability
+│   │   │   └── model_service.py # CNN model + explainability
 │   │   └── core/
-│   └── requirements.txt
+│   │       └── imagenet_labels.py # ImageNet class labels
+│   └── requirements.txt          # Python dependencies
 │
-├── frontend/            # React + TypeScript frontend
+├── frontend/                     # React + TypeScript frontend
 │   ├── src/
 │   │   ├── pages/
-│   │   │   ├── Foundations/  # Convolution/Pooling labs
-│   │   │   └── XRay/         # Model interpretation
+│   │   │   ├── Home/            # Landing page
+│   │   │   ├── Foundations/     # CNN operation labs
+│   │   │   │   ├── ConvolutionLab.tsx
+│   │   │   │   ├── PoolingLab.tsx
+│   │   │   │   ├── ActivationLab.tsx
+│   │   │   │   ├── StridePaddingLab.tsx
+│   │   │   │   └── BatchNormalizationLab.tsx
+│   │   │   └── XRay/            # Model interpretation
+│   │   │       └── XRayPage.tsx
 │   │   ├── components/
-│   │   │   └── xray/         # Visualization components
+│   │   │   ├── foundations/     # Foundation lab components
+│   │   │   └── xray/            # Visualization components
+│   │   │       ├── FeatureMapGrid.tsx
+│   │   │       ├── HeatmapOverlay.tsx
+│   │   │       └── ActivationChart.tsx
+│   │   ├── layout/
+│   │   │   └── AppLayout.tsx    # Main layout wrapper
 │   │   └── lib/
-│   │       └── api.ts        # API client
-│   └── package.json
+│   │       ├── api.ts           # API client
+│   │       └── math/
+│   │           └── convolution.ts # Math utilities
+│   ├── package.json              # Node dependencies
+│   └── vite.config.ts           # Vite configuration
 │
-├── start.ps1            # Automated startup script (Windows)
-├── XRAY_SETUP.md        # Detailed setup guide (gitignored)
-└── XRAY_IMPLEMENTATION.md  # Technical details (gitignored)
+├── start.ps1                     # Automated startup script (Windows)
+├── README.md                     # This file
+├── TESTING_GUIDE.md             # Testing procedures
+├── XRAY_SETUP.md                # Detailed X-Ray setup guide
+└── XRAY_IMPLEMENTATION.md       # Technical implementation details
 ```
 
 ---
@@ -97,48 +151,71 @@ cnn-lab/
 ## 🎯 Usage Guide
 
 ### Foundations Mode
-1. Navigate to "Foundations" in the menu
-2. Choose a lab (Convolution, Pooling, Activation, etc.)
-3. Adjust parameters (kernel size, stride, padding)
-4. Interact with visualizations to understand operations
+1. Navigate to **"Foundations"** in the top menu
+2. Choose a lab from the tabs:
+   - **Convolution** - Interactive kernel × input visualization
+   - **Pooling** - Max/Avg pooling step-by-step
+   - **Activation** - ReLU, Sigmoid, Tanh functions
+   - **Stride & Padding** - Output dimension calculator
+   - **Batch Normalization** - Distribution normalization demo
+3. Adjust parameters using sliders and inputs
+4. See real-time visualization updates
 
-### X-Ray Mode (New!)
-1. Navigate to "X-Ray" in the menu
-2. Upload an image (or use webcam - coming soon)
-3. Click "Analyze with CNN"
-4. Explore tabs:
-   - **Predictions**: See what the model thinks
-   - **Feature Maps**: See intermediate activations
-   - **Grad-CAM**: See important regions (heatmap)
-   - **Saliency**: See sensitive pixels
-   - **Activation Trace**: See layer-wise activation strength
+### X-Ray Mode
+1. Navigate to **"X-Ray"** in the top menu
+2. **Upload an image** or drag & drop
+3. Click **"Analyze with CNN"**
+4. Explore the tabs:
+   - **Predictions**: Top-5 ImageNet classes with probabilities
+   - **Feature Maps**: Layer-by-layer feature visualizations
+   - **Grad-CAM**: Heatmap showing important regions
+   - **Saliency**: Pixel-level sensitivity map
+   - **Activation Trace**: Layer activation strength chart
 
 ---
 
 ## 🧱 Tech Stack
 
 ### Frontend
-- React 19 + TypeScript
-- Vite (build tool)
-- React Router (navigation)
-- Recharts (charts/graphs)
+- **React 19** + **TypeScript** - UI framework
+- **Vite** - Fast build tool and dev server
+- **React Router** - Client-side routing
+- **Recharts** - Data visualization
+- **Tailwind CSS** - Styling
 
 ### Backend
-- FastAPI (Python web framework)
-- PyTorch 2.0+ (deep learning)
-- TorchVision (pre-trained models)
-- Uvicorn (ASGI server)
+- **FastAPI** - Modern Python web framework
+- **PyTorch 2.0+** - Deep learning library
+- **TorchVision** - Pre-trained models and transforms
+- **Uvicorn** - ASGI server
+- **NumPy** - Numerical computations
+- **Pillow** - Image processing
+
+### Model
+- **ResNet-18** (default) - 18-layer residual network
+- Pre-trained on ImageNet (1000 classes)
+- ~44MB model size
+- Also supports: ResNet-34, VGG-16
 
 ---
 
-## 📖 Documentation
+## 📖 API Endpoints
 
-**Note:** Documentation files are excluded from git (see .gitignore) for development use only.
+### Backend API (http://127.0.0.1:8000)
 
-- XRAY_SETUP.md - Complete setup instructions (if available locally)
-- XRAY_IMPLEMENTATION.md - Technical implementation details (if available locally)
-- TESTING_GUIDE.md - Testing procedures and expected behavior
-- REFACTORING_SUMMARY.md - Recent refactoring changelog
+**X-Ray Endpoints:**
+- `POST /xray/predict` - Get top-5 predictions
+- `POST /xray/feature-maps` - Extract layer feature maps
+- `POST /xray/gradcam` - Generate Grad-CAM heatmap
+- `POST /xray/saliency` - Generate saliency map
+- `POST /xray/trace` - Get activation trace
+- `POST /xray/compare` - Compare two images
+- `GET /xray/models` - List available models
+- `POST /xray/load-model` - Switch model
+
+**API Documentation:**
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
 
 ---
 
@@ -153,7 +230,7 @@ This project bridges the gap between theory and practice:
 ```
 Manual Convolution → Feature Maps in ResNet
 Manual Pooling → Dimension shrinking in layers
-Pattern Matching → Grad-CAM activation regions
+Batch Normalization → Why modern CNNs train so well
 Step-by-step → Activation trace progression
 ```
 
@@ -161,99 +238,146 @@ Step-by-step → Activation trace progression
 
 ## 🔧 Requirements
 
-- **Node.js** 18+ 
-- **Python** 3.8+ (3.11 recommended)
-- **RAM**: 4GB+ (model loading)
+- **Node.js** 18+ ([Download](https://nodejs.org/))
+- **Python** 3.8+ (3.11 recommended) ([Download](https://www.python.org/downloads/))
+- **RAM**: 4GB+ (for model loading)
 - **GPU**: Optional (CPU works fine for demos)
+- **Disk Space**: ~500MB (includes dependencies and model)
+
+---
+
+## 🐛 Troubleshooting
+
+### Backend Issues
+
+**Backend won't start:**
+```bash
+# NumPy version conflict
+pip install "numpy<2"  # PyTorch needs numpy 1.x
+
+# PYTHONPATH not set
+# Windows PowerShell:
+$env:PYTHONPATH = "$PWD\backend"
+# Linux/Mac:
+export PYTHONPATH="$(pwd)/backend"
+```
+
+**Module not found errors:**
+```bash
+cd backend
+pip install -r requirements.txt --upgrade
+```
+
+**Model download slow:**
+- First run downloads ResNet-18 (~44MB) from PyTorch Hub
+- Subsequent runs use cached model from `~/.cache/torch/hub/`
+
+**Out of memory:**
+- ResNet-18 is lightweight (~44MB RAM)
+- Close other applications
+- Use smaller input images (automatically resized to 224×224)
+
+### Frontend Issues
+
+**npm install fails:**
+```bash
+# Clear cache and reinstall
+cd frontend
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**Port already in use:**
+- Vite will automatically try port 5174, 5175, etc.
+- Check terminal output for actual port
+- Or manually specify: `npm run dev -- --port 3000`
+
+### API Issues
+
+**CORS errors:**
+- Check `backend/app/main.py` includes your frontend port in allowed origins
+- Default allowed: `http://localhost:5173`, `http://localhost:5174`
+
+**Connection refused:**
+- Ensure backend is running on port 8000
+- Check firewall isn't blocking localhost connections
+- Verify backend URL in `frontend/src/lib/api.ts`
 
 ---
 
 ## 🌟 Key Features in Detail
 
 ### ✅ Implemented
-- ✅ Pre-trained ResNet-18 model
+- ✅ Pre-trained ResNet-18 model (default)
 - ✅ Feature map extraction (layer1-4)
 - ✅ Grad-CAM visualization
 - ✅ Saliency map generation
-- ✅ Activation trace (layer-wise activation strength)
-- ✅ Top-5 predictions
+- ✅ Activation trace with charts
+- ✅ Top-5 predictions with confidence
 - ✅ Image upload interface
 - ✅ Heatmap overlays
-- ✅ Interactive charts
+- ✅ Interactive parameter controls
+- ✅ Batch normalization visualization
 
 ### 🚧 Coming Soon
 - 📸 Webcam capture (live image analysis)
-- 🔄 Two-image comparison UI (backend ready, needs frontend)
-- 🧠 More models: VGG, MobileNet, EfficientNet (backend supports switching)
+- 🔄 Two-image comparison UI (backend ready)
+- 🧠 More models: VGG, MobileNet, EfficientNet
 - 📤 Custom model upload
-- 💾 Export visualizations (download heatmaps/charts)
-- 🎓 Guided lesson mode with step-by-step tutorials
-- 🎬 Animation export for Foundations labs
-
----
-
-## 🐛 Troubleshooting
-
-**Backend won't start:**
-```bash
-pip install "numpy<2"  # PyTorch needs numpy 1.x
-```
-
-**CORS errors:**
-- Check `backend/app/main.py` includes your frontend port
-- Default ports: Frontend=5173 (Vite default), Backend=8000
-
-**Model download slow:**
-- First run downloads ResNet-18 (~44MB)
-- Cached for subsequent runs
-
-**Out of memory:**
-- ResNet-18 is lightweight (~44MB)
-- Close other applications
-- Use smaller images
+- 💾 Export visualizations (PNG/SVG)
+- 🎓 Guided lesson mode
+- 🎬 Animation export
 
 ---
 
 ## 📝 License
 
-Educational project - MIT License
+MIT License - See LICENSE file for details.
+
+Educational project for learning purposes.
 
 ---
 
 ## 🤝 Contributing
 
-This is an educational project. Feel free to:
-- Fork and experiment
-- Add more models
+Contributions are welcome! To contribute:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'feat: add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+**Ideas for contributions:**
+- Add more CNN architectures
 - Improve visualizations
-- Create better educational content
+- Add more educational content
+- Translate to other languages
+- Mobile responsiveness improvements
 
 ---
 
 ## 📧 Support
 
 For questions or issues:
-1. Check [XRAY_SETUP.md](XRAY_SETUP.md) for setup help
-2. Check [XRAY_IMPLEMENTATION.md](XRAY_IMPLEMENTATION.md) for technical details
+1. Check this README for setup instructions
+2. Review [TESTING_GUIDE.md](TESTING_GUIDE.md) for expected behavior
+3. Check [XRAY_SETUP.md](XRAY_SETUP.md) for detailed X-Ray setup
+4. Open an issue on GitHub with:
+   - Your OS and Python/Node versions
+   - Error messages or screenshots
+   - Steps to reproduce
 
 ---
 
 ## 🎉 Acknowledgments
 
-- PyTorch team for excellent pre-trained models
-- FastAPI for the clean Python API framework
-- React + Vite for smooth frontend development
-- The explainable AI research community
+- **PyTorch Team** - Excellent pre-trained models and framework
+- **FastAPI** - Clean and fast Python web framework
+- **React + Vite** - Smooth frontend development experience
+- **Explainable AI Research Community** - Grad-CAM and interpretability techniques
+- **ImageNet** - Image dataset and class labels
 
 ---
 
 **Made with ❤️ for CNN education**
-
----
-
-## 🚀 Quick Start (Local)
-
-### 1) Clone
-```bash
-git clone https://github.com/<your-username>/cnn-lab.git
-cd cnn-lab

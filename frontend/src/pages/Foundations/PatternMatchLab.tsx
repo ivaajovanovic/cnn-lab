@@ -116,6 +116,23 @@ function argMax2d(mat: number[][]) {
   return { r: br, c: bc, v: best };
 }
 
+function argMin2d(mat: number[][]) {
+  let worst = Infinity;
+  let wr = 0;
+  let wc = 0;
+  for (let r = 0; r < mat.length; r++) {
+    for (let c = 0; c < mat[0].length; c++) {
+      const v = mat[r][c];
+      if (v < worst) {
+        worst = v;
+        wr = r;
+        wc = c;
+      }
+    }
+  }
+  return { r: wr, c: wc, v: worst };
+}
+
 function fmt(n: number) {
   return Number.isInteger(n) ? String(n) : n.toFixed(2);
 }
@@ -262,6 +279,7 @@ export default function PatternMatchLab() {
 
   const fullResponse = useMemo(() => computeResponse(input, filter.w), [input, filter.w]);
   const best = useMemo(() => argMax2d(fullResponse), [fullResponse]);
+  const worst = useMemo(() => argMin2d(fullResponse), [fullResponse]);
 
   const responseProgress: Cell[][] = useMemo(() => {
     const grid: Cell[][] = Array.from({ length: outH }, () => Array.from({ length: outW }, () => ""));
@@ -282,8 +300,12 @@ export default function PatternMatchLab() {
     return convAt(input, filter.w, startR, startC);
   }, [hasActive, input, filter.w, startR, startC]);
 
-  const [guess, setGuess] = useState<{ r: number; c: number } | null>(null);
-  const [reveal, setReveal] = useState(false);
+  // Explain mode: show detailed analysis of strongest/weakest matches
+  const [explainMode, setExplainMode] = useState(false);
+
+  // Compute detailed breakdowns for strongest and weakest matches
+  const bestConv = useMemo(() => convAt(input, filter.w, best.r, best.c), [input, filter.w, best.r, best.c]);
+  const worstConv = useMemo(() => convAt(input, filter.w, worst.r, worst.c), [input, filter.w, worst.r, worst.c]);
 
   const canNext = step < totalSteps;
 
@@ -310,15 +332,11 @@ export default function PatternMatchLab() {
   function regenerate() {
     setSeed((s) => s + 1);
     setStep(0);
-    setGuess(null);
-    setReveal(false);
   }
 
   function onChangeFilter(nextId: string) {
     setFilterId(nextId);
     setStep(0);
-    setGuess(null);
-    setReveal(false);
     setSeed((s) => s + 1);
   }
 
@@ -388,10 +406,24 @@ export default function PatternMatchLab() {
                 <CompactGrid
                   matrix={input}
                   cell={inputCell}
-                  highlight={hasActive ? { r: startR, c: startC, size: K } : undefined}
+                  highlight={
+                    step === totalSteps && explainMode
+                      ? { r: best.r, c: best.c, size: K }
+                      : hasActive
+                      ? { r: startR, c: startC, size: K }
+                      : undefined
+                  }
                 />
                 <div className="small">
-                  Contains one <b>pattern patch</b> and one <b>strong mismatch patch</b>.
+                  {step === totalSteps && explainMode ? (
+                    <>
+                      Blue highlight shows the <b>3×3 window</b> that produces the <b>strongest response</b>.
+                    </>
+                  ) : (
+                    <>
+                      Contains one <b>pattern patch</b> and one <b>strong mismatch patch</b>.
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -417,24 +449,37 @@ export default function PatternMatchLab() {
           <div className="card card-tight" style={{ background: "rgba(255,255,255,0.05)" }}>
             <div className="panel-title">
               <h4 style={{ margin: 0 }}>Response Map (Heatmap)</h4>
-              <div className="kpi">click a cell to guess max</div>
+              <div className="kpi">brighter = stronger match</div>
             </div>
 
             <div style={{ paddingTop: 10 }}>
               <CompactGrid
                 matrix={responseProgress}
                 cell={heatCell}
-                highlight={hasActive ? { r: outR, c: outC, size: 1 } : undefined}
-                onCellClick={(r, c) => setGuess({ r, c })}
+                highlight={
+                  step === totalSteps && explainMode
+                    ? { r: best.r, c: best.c, size: 1 }
+                    : hasActive
+                    ? { r: outR, c: outC, size: 1 }
+                    : undefined
+                }
                 valueColorize={(v) => responseColorize(v)}
-                selected={guess}
+                selected={step === totalSteps && explainMode ? { r: worst.r, c: worst.c } : null}
               />
             </div>
 
             <div className="small" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
-              <span>🔵 current computed cell</span>
-              <span>⬜ your guess</span>
-              <span>brighter = stronger response</span>
+              {step === totalSteps && explainMode ? (
+                <>
+                  <span>🔵 strongest match</span>
+                  <span>⬜ weakest match</span>
+                </>
+              ) : (
+                <>
+                  <span>🔵 current cell</span>
+                  <span>brighter = higher response</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -442,54 +487,97 @@ export default function PatternMatchLab() {
 
           <div className="card card-tight" style={{ background: "rgba(255,255,255,0.05)" }}>
             <div className="panel-title">
-              <h4 style={{ margin: 0 }}>Inspector</h4>
-              <button className="btn" onClick={() => setReveal((r) => !r)}>
-                {reveal ? "Hide answer" : "Reveal answer"}
-              </button>
+              <h4 style={{ margin: 0 }}>Analysis</h4>
+              {step === totalSteps && (
+                <button className="btn" onClick={() => setExplainMode((e) => !e)}>
+                  {explainMode ? "Hide" : "Explain"}
+                </button>
+              )}
             </div>
 
-            {!hasActive ? (
+            {step === 0 ? (
               <div className="stack" style={{ gap: 10, marginTop: 10 }}>
                 <div className="small">
-                  Click <b>Next</b> to start scanning. Each step computes one output cell.
+                  Click <b>Next</b> to scan through the input. Each step computes one output cell.
                 </div>
-                <div className="small">Then click the heatmap where you think the maximum is.</div>
+                <div className="small">
+                  When complete, click <b>Explain</b> to see why certain locations produce strong responses.
+                </div>
               </div>
-            ) : (
+            ) : step < totalSteps ? (
               <div className="stack" style={{ gap: 10, marginTop: 10 }}>
+                <div className="small">
+                  <b>Current step {step}/{totalSteps}</b>
+                </div>
                 <div className="small">
                   Window: rows <b>{startR}..{startR + K - 1}</b>, cols <b>{startC}..{startC + K - 1}</b>
                 </div>
-
-                <div className="code">{convNow ? `${convNow.expr} = ${fmt(convNow.sum)}` : "—"}</div>
+                <div className="code" style={{ fontSize: '0.7rem', wordBreak: 'break-all' }}>
+                  {convNow ? `${convNow.expr} = ${fmt(convNow.sum)}` : "—"}
+                </div>
               </div>
-            )}
+            ) : explainMode ? (
+              <div className="stack" style={{ gap: 14, marginTop: 10 }}>
+                {/* Strongest Match */}
+                <div style={{ padding: 12, background: 'rgba(124,200,255,0.08)', borderRadius: 8, border: '1px solid rgba(124,200,255,0.3)' }}>
+                  <div className="small" style={{ fontWeight: 700, marginBottom: 8, color: 'rgba(124,200,255,1)' }}>
+                    🔵 Strongest Match
+                  </div>
+                  <div className="small" style={{ marginBottom: 6 }}>
+                    Position: <b>({best.r}, {best.c})</b> • Value: <b>{fmt(best.v)}</b>
+                  </div>
+                  <div className="small" style={{ marginBottom: 6 }}>
+                    Input window: rows <b>{best.r}..{best.r + K - 1}</b>, cols <b>{best.c}..{best.c + K - 1}</b>
+                  </div>
+                  <div className="code" style={{ fontSize: '0.65rem', marginBottom: 8, wordBreak: 'break-all' }}>
+                    {bestConv.expr} = {fmt(bestConv.sum)}
+                  </div>
+                  <div className="small" style={{ opacity: 0.9, lineHeight: 1.4 }}>
+                    <b>Why high?</b> Input values at this location align well with the filter's positive weights,
+                    producing large positive products. Negative filter weights are paired with small input values,
+                    minimizing suppression.
+                  </div>
+                </div>
 
-            <div style={{ height: 10 }} />
+                {/* Weakest Match */}
+                <div style={{ padding: 12, background: 'rgba(255,255,255,0.03)', borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)' }}>
+                  <div className="small" style={{ fontWeight: 700, marginBottom: 8, opacity: 0.8 }}>
+                    ⬜ Weakest Match
+                  </div>
+                  <div className="small" style={{ marginBottom: 6 }}>
+                    Position: <b>({worst.r}, {worst.c})</b> • Value: <b>{fmt(worst.v)}</b>
+                  </div>
+                  <div className="small" style={{ marginBottom: 6 }}>
+                    Input window: rows <b>{worst.r}..{worst.r + K - 1}</b>, cols <b>{worst.c}..{worst.c + K - 1}</b>
+                  </div>
+                  <div className="code" style={{ fontSize: '0.65rem', marginBottom: 8, wordBreak: 'break-all' }}>
+                    {worstConv.expr} = {fmt(worstConv.sum)}
+                  </div>
+                  <div className="small" style={{ opacity: 0.9, lineHeight: 1.4 }}>
+                    <b>Why low?</b> Input values here create anti-correlation: positive filter weights meet low input values,
+                    or negative filter weights meet high input values, resulting in a weak or negative response.
+                  </div>
+                </div>
 
-            <div className="small">
-              Your guess: <b>{guess ? `(${guess.r}, ${guess.c})` : "—"}</b>
-            </div>
-
-            {reveal ? (
-              <div className="small" style={{ marginTop: 6 }}>
-                Best: <b>({best.r}, {best.c})</b> value <b>{fmt(best.v)}</b>
+                {/* Educational Summary */}
+                <div style={{ padding: 10, background: 'rgba(245,158,11,0.05)', borderRadius: 6, border: '1px solid rgba(245,158,11,0.2)' }}>
+                  <div className="small" style={{ opacity: 0.95, lineHeight: 1.5 }}>
+                    <b>💡 Key Insight:</b> Convolutional filters detect patterns by computing similarity (dot product).
+                    High responses indicate strong pattern matches. This is how CNNs recognize edges, textures, and objects.
+                  </div>
+                </div>
               </div>
             ) : (
-              <div className="small" style={{ marginTop: 6 }}>
-                Tip: strongest response is usually at the pattern patch location.
+              <div className="stack" style={{ gap: 10, marginTop: 10 }}>
+                <div className="small">
+                  Scan complete! Click <b>Explain</b> to analyze the strongest and weakest responses.
+                </div>
+                <div className="small" style={{ opacity: 0.8 }}>
+                  Strongest: <b>({best.r}, {best.c})</b> = {fmt(best.v)}<br />
+                  Weakest: <b>({worst.r}, {worst.c})</b> = {fmt(worst.v)}
+                </div>
               </div>
             )}
-
-            {guess && reveal ? (
-              <div className="small" style={{ marginTop: 8 }}>
-                {guess.r === best.r && guess.c === best.c ? (
-                  <span>✅ Correct — you found the strongest match!</span>
-                ) : (
-                  <span>❌ Not this one — try another cell.</span>
-                )}
-              </div>
-            ) : null}
           </div>
         </div>
       </div>
