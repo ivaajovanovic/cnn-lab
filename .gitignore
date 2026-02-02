@@ -60,17 +60,3 @@ exports/
 # =========================
 tmp/
 temp/
-
-# =========================
-# Documentation / summaries
-# =========================
-*SUMMARY*.md
-*GUIDE*.md
-*SETUP*.md
-*IMPLEMENTATION*.md
-
-# =========================
-# Scripts / Config (unused)
-# =========================
-tailwind.config.js
-postcss.config.js
