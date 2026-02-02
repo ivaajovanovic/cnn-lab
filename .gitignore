@@ -60,3 +60,9 @@ exports/
 # =========================
 tmp/
 temp/
+
+# =========================
+# Development notes (local only)
+# =========================
+*.md
+!README.md
